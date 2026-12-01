@@ -1,4 +1,4 @@
-FROM php:8.5.12-cli-trixie AS dev
+FROM php:8.5.13-cli-trixie AS dev
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends unzip && \
@@ -6,7 +6,7 @@ RUN apt-get update && \
     pecl install xdebug-3.5.3 && \
     docker-php-ext-enable xdebug && \
     cp "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
-COPY --from=composer:2.11.2 /usr/bin/composer /usr/local/bin/composer
+COPY --from=composer:2.11.3 /usr/bin/composer /usr/local/bin/composer
 ENV COMPOSER_ALLOW_SUPERUSER=1
 COPY xdebug.ini $PHP_INI_DIR/conf.d/
 
@@ -19,7 +19,7 @@ RUN --mount=type=cache,target=/root/.composer/cache \
     composer install
 COPY . .
 
-FROM php:8.5.12-cli-alpine3.24 AS prod
+FROM php:8.5.13-cli-alpine3.24 AS prod
 
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 WORKDIR /usr/src/app
