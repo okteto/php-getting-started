@@ -6,4 +6,4 @@ This sample shows how to build, deploy, test, and develop a PHP application on K
 
 Okteto builds its application and development images from the `Dockerfile`, deploys it with `kubectl`, runs its unit tests in the cluster, and replaces it with a Development Container that has hot reload and a debugger.
 
-Follow the [Okteto with PHP](https://www.okteto.com/docs/development/containers/php/) guide.
+Follow the [Okteto with PHP](https://www.okteto.com/docs/application-environments/develop/php/) guide.
